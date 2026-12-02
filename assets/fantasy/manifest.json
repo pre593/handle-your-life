@@ -1,0 +1,189 @@
+{
+ "note": "Transparent PNGs cut from two supplied sheets. 5 icons taken from the hi-res sheet; the hi-res elf portrait was skipped (blank face).",
+ "icons": {
+  "elf": {
+   "file": "assets/fantasy/navigation/elf-portrait.png",
+   "category": "navigation",
+   "en": "Elven lady portrait",
+   "fa": "پرتره‌ی بانوی الفی",
+   "size": [
+    259,
+    295
+   ]
+  },
+  "rings": {
+   "file": "assets/fantasy/navigation/golden-rings.png",
+   "category": "navigation",
+   "en": "Golden rings",
+   "fa": "حلقه‌های زرین",
+   "size": [
+    320,
+    227
+   ]
+  },
+  "hammer": {
+   "file": "assets/fantasy/navigation/dwarven-hammer.png",
+   "category": "navigation",
+   "en": "Dwarven hammer",
+   "fa": "چکش دورف‌ها",
+   "size": [
+    264,
+    320
+   ]
+  },
+  "scroll": {
+   "file": "assets/fantasy/navigation/map-scroll.png",
+   "category": "navigation",
+   "en": "Map scroll",
+   "fa": "طومار نقشه",
+   "size": [
+    260,
+    244
+   ]
+  },
+  "lantern": {
+   "file": "assets/fantasy/navigation/lantern.png",
+   "category": "navigation",
+   "en": "Glowing lantern",
+   "fa": "فانوس درخشان",
+   "size": [
+    168,
+    268
+   ]
+  },
+  "crown": {
+   "file": "assets/fantasy/achievements/elven-crown.png",
+   "category": "achievements",
+   "en": "Elven crown",
+   "fa": "تاج الفی",
+   "size": [
+    320,
+    298
+   ]
+  },
+  "shield": {
+   "file": "assets/fantasy/achievements/gondor-shield.png",
+   "category": "achievements",
+   "en": "Gondor shield",
+   "fa": "سپر گوندور",
+   "size": [
+    196,
+    272
+   ]
+  },
+  "hat": {
+   "file": "assets/fantasy/avatars/wizard-hat.png",
+   "category": "avatars",
+   "en": "Wizard hat",
+   "fa": "کلاه جادوگر",
+   "size": [
+    320,
+    269
+   ]
+  },
+  "eagle": {
+   "file": "assets/fantasy/avatars/great-eagle.png",
+   "category": "avatars",
+   "en": "Great eagle",
+   "fa": "عقاب بزرگ",
+   "size": [
+    245,
+    259
+   ]
+  },
+  "horse": {
+   "file": "assets/fantasy/avatars/white-horse.png",
+   "category": "avatars",
+   "en": "White horse",
+   "fa": "اسب سپید",
+   "size": [
+    225,
+    273
+   ]
+  },
+  "sword": {
+   "file": "assets/fantasy/avatars/elven-sword.png",
+   "category": "avatars",
+   "en": "Elven sword",
+   "fa": "شمشیر الفی",
+   "size": [
+    236,
+    298
+   ]
+  },
+  "bow": {
+   "file": "assets/fantasy/avatars/bow-quiver.png",
+   "category": "avatars",
+   "en": "Bow and quiver",
+   "fa": "کمان و ترکش",
+   "size": [
+    208,
+    285
+   ]
+  },
+  "hobbit": {
+   "file": "assets/fantasy/relationships/hobbit-hole.png",
+   "category": "relationships",
+   "en": "Hobbit hole",
+   "fa": "خانه‌ی هابیت",
+   "size": [
+    257,
+    259
+   ]
+  },
+  "moria": {
+   "file": "assets/fantasy/relationships/dwarven-door.png",
+   "category": "relationships",
+   "en": "Dwarven gate",
+   "fa": "دروازه‌ی دورف‌ها",
+   "size": [
+    244,
+    266
+   ]
+  },
+  "rivendell": {
+   "file": "assets/fantasy/relationships/elven-city.png",
+   "category": "relationships",
+   "en": "Elven city",
+   "fa": "شهر الفی",
+   "size": [
+    240,
+    278
+   ]
+  },
+  "book": {
+   "file": "assets/fantasy/career/tree-book.png",
+   "category": "career",
+   "en": "Book of the White Tree",
+   "fa": "کتاب درخت سپید",
+   "size": [
+    235,
+    248
+   ]
+  },
+  "mountain": {
+   "file": "assets/fantasy/calendar/snow-mountain.png",
+   "category": "calendar",
+   "en": "Snowy mountain",
+   "fa": "کوه برفی",
+   "size": [
+    232,
+    225
+   ]
+  },
+  "mordor": {
+   "file": "assets/fantasy/states/dark-tower.png",
+   "category": "states",
+   "en": "Dark tower",
+   "fa": "برج تاریکی",
+   "size": [
+    294,
+    320
+   ]
+  }
+ },
+ "unused_duplicates": [
+  "hi-res elf portrait (faceless)",
+  "sheet-1 row-1 rings/hammer/crown/hat/dark tower (replaced by hi-res versions)"
+ ]
+}

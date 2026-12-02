@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>داشبورد زندگی من</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f2eb;--card:#fffdf8;--ink:#1d2630;--mute:#68727b;--line:#e6dcc7;--acc:#a8792e;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111820;--card:#1b2630;--ink:#f2eee5;--mute:#a8b0b6;--line:#35424a;--acc:#d4ad61;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111820;--card:#1b2630;--ink:#f2eee5;--mute:#a8b0b6;--line:#35424a;--acc:#d4ad61;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Vazirmatn",Tahoma,sans-serif;line-height:1.7}
+.hdr{background:linear-gradient(135deg,#090f18,#1b2b38 62%,#3a2a16);color:#fff;padding:14px 16px}
+.top{display:flex;justify-content:space-between;align-items:center;max-width:1100px;margin:0 auto}
+h1{font-size:1.25rem;margin:0}h2{font-size:1.05rem;margin:0 0 8px}
+.nav{display:flex;gap:6px;flex-wrap:wrap;max-width:1100px;margin:10px auto 0}
+.nav button,.gl{background:rgba(255,255,255,.10);color:#f5e8c8;border:1px solid rgba(212,173,97,.28)}
+.nav button{display:inline-flex;align-items:center;gap:7px;padding:7px 12px}
+.nav .navico{width:25px;height:25px;object-fit:contain;filter:drop-shadow(0 2px 3px #0008)}
+.nav button.on{background:linear-gradient(135deg,#f8e6b5,#c99a47);color:#18212a;border-color:#f8e6b5}
+.nav button.on .navico{filter:drop-shadow(0 1px 2px #fff8)}
+@media(max-width:560px){.hdr{padding:12px 10px}.top{gap:8px;align-items:flex-start}h1{font-size:1.05rem}.nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.nav button{justify-content:center;font-size:.82rem;padding:7px 5px}.nav button:last-child{grid-column:1/-1}.nav .navico{width:22px;height:22px}}
+.nav button.on{background:#fff;color:#4c1d95;font-weight:700}
+main{max-width:1100px;margin:0 auto;padding:16px}
+button{font:inherit;border:0;border-radius:10px;padding:7px 14px;background:var(--acc);color:#fff;cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.tools{display:flex;gap:8px;justify-content:flex-end;margin-bottom:10px}
+.wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 10px 26px -16px rgba(90,40,190,.45)}
+.chart{flex:2 1 460px;min-width:0}.form{flex:1 1 280px}
+label{display:flex;flex-direction:column;font-size:.85rem;color:var(--mute);margin-bottom:8px}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 8px;margin-top:2px}
+textarea{min-height:56px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.cb{flex-direction:row;align-items:center;gap:4px;margin:0;padding:2px 10px;border:1px solid var(--line);border-radius:99px;color:var(--ink)}
+.cb input{margin:0}
+.chip{background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:2px 12px}
+.chip.on{background:var(--c,var(--acc));color:#fff;border-color:transparent}
+svg{display:block;width:100%;height:auto;direction:ltr}
+svg text{font-family:inherit;fill:var(--ink)}
+.lb{paint-order:stroke;stroke:var(--card);stroke-width:3px;stroke-linejoin:round}
+.n{cursor:pointer}.mute,small,.empty{color:var(--mute)}
+.ei{border-top:1px solid var(--line);padding:8px 0;font-size:.9rem}
+.av{width:96px;height:96px;border-radius:28px;display:grid;place-items:center;font-size:3rem;box-shadow:0 12px 24px -10px rgba(90,40,190,.6);transform:rotate(-4deg)}
+.pv{flex:1 1 280px;text-align:center}.pv .av{margin:6px auto 10px}
+.inf{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;font-size:.9rem}
+.st{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}.st div{background:var(--bg);border-radius:12px;padding:6px}.st small{display:block}
+.ig{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-bottom:4px}.ig small{width:100%}
+.ic{background:var(--bg);border:1px solid var(--line);font-size:1.15rem;padding:3px 8px}.ic.on{outline:2px solid var(--acc)}
+.cn{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.cg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.dh{text-align:center;color:var(--mute);font-size:.8rem}
+.day{min-height:54px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:3px;display:flex;flex-direction:column;align-items:center;font-size:.85rem}
+.day i{font-style:normal;font-size:.95rem;line-height:1.1}
+.day.td{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}.day.sl{background:var(--acc);color:#fff}
+.ai{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.ay{min-width:48px;font-weight:700;color:var(--acc)}.ad{font-size:1.8rem;width:50px;height:50px;display:grid;place-items:center;border-radius:14px;background:var(--bg);box-shadow:0 6px 0 -2px var(--line)}
+</style>
+</head>
+<body>
+<header class="hdr"><div class="top"><h1>🌌 داشبورد زندگی من</h1><button id="th" class="gl"><img class="navico" src="assets/icons/theme.png" alt="" style="vertical-align:middle"> دارک / لایت</button></div>
+<nav class="nav"><button id="n_prof"><img class="navico" src="assets/icons/profile.png" alt="">پروفایل</button><button id="n_rel"><img class="navico" src="assets/icons/relationships.png" alt="">روابط من</button><button id="n_work"><img class="navico" src="assets/icons/career.png" alt="">مسیرهای کاری</button><button id="n_cal"><img class="navico" src="assets/icons/calendar.png" alt="">تقویم</button><button id="n_ach"><img class="navico" src="assets/icons/achievements.png" alt="">دستاوردها</button></nav></header>
+<main>
+
+<section id="s_prof" class="wrap" hidden>
+<div class="card pv"><div id="pav" class="av"></div><h2 id="pvn"></h2><div id="pvt" class="mute"></div><div id="pvi" class="inf"></div><p id="pvb"></p><div id="pvs" class="st"></div></div>
+<div class="card form"><h2>شخصی‌سازی پروفایل</h2>
+<label>نام<input id="pf_name"></label><label>شعار یا یک جمله درباره‌ی خودت<input id="pf_tag"></label>
+<label>شهر<input id="pf_city"></label><label>تولد<input id="pf_bd" placeholder="مثلاً ۱۵ مهر ۱۳۷۵"></label>
+<label>درباره‌ی من<textarea id="pf_bio"></textarea></label>
+<label>تصویر پروفایل (خودکار مربع و بهینه می‌شه)<input id="pimg" type="file" accept="image/*"></label><div class="row" style="margin:0 0 8px"><button id="pimgx" type="button" class="ghost">حذف تصویر</button></div><div>یا یک آواتار</div><div id="avs" class="chips"></div><div>رنگ من</div><div id="cls" class="chips"></div></div>
+</section>
+
+<section id="s_rel">
+<div class="tools"><button id="sm_p" class="ghost">بارگذاری نمونه</button><button id="cl_p" class="ghost">پاک‌کردن این بخش</button></div>
+<div id="vsel" class="chips"></div><div class="wrap"><div class="chart card"><div id="flt" class="chips"></div><div id="pc_chart"></div><div id="ended"></div></div>
+<div class="form card"><h2 id="ptitle">افزودن شخص</h2>
+<label>نام<input id="pn"></label>
+<div>دسته‌ها (می‌تونی چندتا انتخاب کنی)</div><div id="pcs" class="chips"></div>
+<label>فاصله از من<select id="pr"><option value="0">هسته (نزدیک‌ترین‌ها)</option><option value="1">نزدیک</option><option value="2">متوسط</option><option value="3">دور</option></select></label>
+<label>وضعیت<select id="ps"><option value="active">فعال و زنده</option><option value="faded">کم‌رنگ شده</option><option value="ended">تمام شده</option></select></label>
+<label>از کی آشنا شدیم<input id="pf" placeholder="مثلاً ۱۳۹۵ یا دوران دبیرستان"></label>
+<label id="pel">کجا، کی و چرا تموم شد؟<textarea id="pe"></textarea></label>
+<label>جزئیات و داستان رابطه<textarea id="pd"></textarea></label>
+<div>به چه کسانی وصله؟</div><div id="pl" class="chips"></div>
+<div class="row"><button id="psv">ذخیره</button><button id="pnw" class="ghost">جدید</button><button id="pdl" class="ghost">حذف</button></div></div></div>
+</section>
+
+<section id="s_work" hidden>
+<div class="tools"><button id="sm_w" class="ghost">بارگذاری نمونه</button><button id="cl_w" class="ghost">پاک‌کردن این بخش</button></div>
+<div id="wsel" class="chips"></div><div class="wrap"><div class="chart card" id="w_chart"></div>
+<div class="form card"><h2 id="wtitle">افزودن فعالیت</h2>
+<label>عنوان<input id="wn"></label>
+<label>مسیر کاری<input id="wp" list="wpl" placeholder="مثلاً طراحی، تدریس، کسب‌وکار"></label><datalist id="wpl"></datalist>
+<label>نوع<select id="wk"><option>شغل</option><option>پروژه</option><option>دوره و آموزش</option><option>فعالیت جانبی</option></select></label>
+<label>سال شروع<input id="ws" type="number" placeholder="2020"></label>
+<label>سال پایان (خالی = ادامه دارد)<input id="we" type="number"></label>
+<label>جزئیات<textarea id="wd"></textarea></label>
+<div class="row"><button id="wsv">ذخیره</button><button id="wnw" class="ghost">جدید</button><button id="wdl" class="ghost">حذف</button></div></div></div>
+</section>
+
+<section id="s_cal" hidden>
+<div class="tools"><button id="sm_e" class="ghost">بارگذاری نمونه</button><button id="cl_e" class="ghost">پاک‌کردن این بخش</button></div>
+<div class="wrap"><div class="chart card">
+<div class="cn"><button id="cprev" class="ghost">›</button><b id="ctitle"></b><span><button id="ctype" class="ghost">شمسی ⇄ میلادی</button> <button id="cnext" class="ghost">‹</button></span></div>
+<div id="cgrid" class="cg"></div><h2 style="margin-top:14px">رویدادهای پیش‌رو</h2><div id="cup"></div></div>
+<div class="form card"><h2 id="cday">یه روز رو انتخاب کن</h2><div id="cevs"></div>
+<label>عنوان<input id="en"></label><label>یادداشت<textarea id="ed"></textarea></label>
+<div>آیکون</div><div id="eic"></div>
+<div class="row"><button id="esv">ذخیره</button><button id="enw" class="ghost">جدید</button><button id="edl" class="ghost">حذف</button></div></div></div>
+</section>
+
+<section id="s_ach" hidden>
+<div class="tools"><button id="sm_a" class="ghost">بارگذاری نمونه</button><button id="cl_a" class="ghost">پاک‌کردن این بخش</button></div>
+<div class="wrap"><div class="chart card"><h2>مسیر دستاوردها از گذشته تا امروز</h2><div id="alist"></div></div>
+<div class="form card"><h2 id="atitle">افزودن دستاورد</h2>
+<label>سال<input id="ay" placeholder="مثلاً ۱۴۰۲"></label><label>عنوان<input id="an"></label><label>توضیح<textarea id="ad"></textarea></label>
+<div>آیکون</div><div id="aic"></div>
+<div class="row"><button id="asv">ذخیره</button><button id="anw" class="ghost">جدید</button><button id="adl" class="ghost">حذف</button></div></div></div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const CATS=[["family","خانواده","#ff6b6b"],["love","عاشقانه","#ec4899"],["friend","دوستان","#f59e0b"],["work","کار","#38bdf8"],["study","تحصیل","#22c55e"],["other","سایر","#a3a3c2"]];
+const cc=k=>CATS.find(c=>c[0]===k)||CATS[5];
+const ICONS=[["تولد",["🎂","🎁","🎈"]],["عاشقانه",["💖","💕","💘","💝","💞","🌹","💍","🥰"]],["رفقا",["🍾","🥂","🍻","🎉","🎮","🏕️","🍕","🎤"]],["کار",["💼","📊","🎯","🚀","🤝","📝","💡","⏰"]],["دستاورد",["🏆","🎓","🥇","⭐","🏅","📈"]],["سایر",["🗓️","✈️","🏥","🧘","📌"]]];
+const GC={"تولد":"#f59e0b","عاشقانه":"#ec4899","رفقا":"#22c55e","کار":"#38bdf8","دستاورد":"#a26bff","سایر":"#a3a3c2"};
+let S={profile:{name:"",tag:"",city:"",bd:"",bio:"",av:"😎",col:"#7c3aed"},people:[],works:[],events:[],ach:[]};
+try{const d=JSON.parse(localStorage.getItem("lc3")||"");if(d)S=Object.assign(S,d)}catch(e){}
+S.people.forEach(p=>{if(!p.cats)p.cats=[p.cat||"other"]});
+const save=()=>{try{localStorage.setItem("lc3",JSON.stringify(S))}catch(e){}};
+const R=document.documentElement;
+try{const t=localStorage.getItem("th");if(t)R.dataset.theme=t}catch(e){}
+$("th").onclick=()=>{const d=R.dataset.theme?R.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;R.dataset.theme=d?"light":"dark";try{localStorage.setItem("th",R.dataset.theme)}catch(e){}};
+const PG=["prof","rel","work","cal","ach"];
+function show(p){PG.forEach(k=>{$("s_"+k).hidden=k!==p;$("n_"+k).className=k===p?"on":""});window.scrollTo(0,0)}
+PG.forEach(k=>$("n_"+k).onclick=()=>show(k));
+function arm(b,fn,need){const t=b.textContent;let a=0;b.onclick=()=>{if(need()&&!a){a=1;b.textContent="مطمئنی؟ دوباره بزن";setTimeout(()=>{a=0;b.textContent=t},3000);return}a=0;b.textContent=t;fn()}}
+function ipick(el,groups,init,cb){let v=init;const r=()=>{el.innerHTML=groups.map(g=>`<div class="ig"><small>${g[0]}</small>${g[1].map(i=>`<button type="button" class="ic ${i===v?"on":""}" data-i="${i}">${i}</button>`).join("")}</div>`).join("")};r();el.onclick=e=>{const b=e.target.closest("[data-i]");if(!b)return;v=b.dataset.i;r();cb&&cb(v)};return{set:x=>{v=x;r()},get:()=>v}}
+const dk=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const off=n=>{const d=new Date();d.setDate(d.getDate()+n);return dk(d)};
+
+/* ===== profile ===== */
+const AVS=["😎","🧑‍💻","👩‍🎨","🧙","🦊","🐱","🌸","🚀","🦄","🌙"],COLS=["#7c3aed","#0e6377","#ec4899","#f59e0b","#22c55e","#38bdf8"];
+$("avs").innerHTML=AVS.map(a=>`<button class="ic" data-a="${a}">${a}</button>`).join("");
+$("cls").innerHTML=COLS.map(c=>`<button data-c="${c}" style="background:${c};width:32px;height:32px;padding:0;border-radius:50%"></button>`).join("");
+$("avs").onclick=e=>{const b=e.target.closest("[data-a]");if(b){S.profile.av=b.dataset.a;save();drawProf();drawP()}};
+$("cls").onclick=e=>{const b=e.target.closest("[data-c]");if(b){S.profile.col=b.dataset.c;save();drawProf();drawP()}};
+[["name","pf_name"],["tag","pf_tag"],["city","pf_city"],["bd","pf_bd"],["bio","pf_bio"]].forEach(([k,i])=>{$(i).value=S.profile[k]||"";$(i).oninput=()=>{S.profile[k]=$(i).value;save();drawProf();drawP()}});
+$("pimg").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
+  r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas"),z=256,s=Math.min(im.width,im.height),x=c.getContext("2d");c.width=c.height=z;x.imageSmoothingQuality="high";
+    x.drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,z,z);S.profile.img=c.toDataURL("image/jpeg",.86);save();drawProf();drawP();$("pimg").value=""};im.src=r.result};r.readAsDataURL(f)};
+$("pimgx").onclick=()=>{delete S.profile.img;save();drawProf();drawP()};
+function drawProf(){const p=S.profile;
+  $("pav").style.background=`linear-gradient(135deg,${p.col},#0e6377)`;$("pav").textContent=p.img?"":p.av;if(p.img)$("pav").style.background='center/cover no-repeat url("'+p.img+'")';
+  $("pvn").textContent=p.name||"نام تو";$("pvt").textContent=p.tag||"یه جمله درباره‌ی خودت";
+  $("pvi").innerHTML=[p.city&&"📍 "+esc(p.city),p.bd&&"🎂 "+esc(p.bd)].filter(Boolean).map(x=>`<span>${x}</span>`).join("");
+  $("pvb").textContent=p.bio||"";
+  $("pvs").innerHTML=[["🫂",S.people.length,"آدم"],["💼",S.works.length,"فعالیت"],["📅",S.events.length,"رویداد"],["🏆",S.ach.length,"دستاورد"]].map(a=>`<div><b>${a[0]} ${a[1]}</b><small>${a[2]}</small></div>`).join("")}
+
+/* ===== relationships (isometric 3D) ===== */
+const HH=[1.3,2.4,3.5,4.6],MIDR=[.85,1.85,2.95,4.05],ZZ=[36,24,12,0],TK=12,PC=["#8b5cf6","#6366f1","#1f8aa6","#4db6cb"],UX=30;
+const iso=(x,y,z)=>[320+(x-y)*UX*.866,265+(x+y)*UX*.5-z];
+const sh=(h,f)=>{const n=parseInt(h.slice(1),16);return"#"+[16,8,0].map(s=>Math.max(0,Math.min(255,Math.round(((n>>s)&255)*f))).toString(16).padStart(2,"0")).join("")};
+const pt=a=>a.map(q=>q.join(",")).join(" ");
+function box(x,y,z,a,h,c1,c2,ex=""){const T=(u,v,w)=>iso(x+u,y+v,z+w);
+  return `<polygon points="${pt([T(-a,a,h),T(a,a,h),T(a,a,0),T(-a,a,0)])}" fill="${sh(c1,.72)}" ${ex}/><polygon points="${pt([T(a,a,h),T(a,-a,h),T(a,-a,0),T(a,a,0)])}" fill="${sh(c2||c1,.5)}" ${ex}/><polygon points="${pt([T(-a,-a,h),T(a,-a,h),T(a,a,h),T(-a,a,h)])}" fill="${c1}" ${ex}/>`}
+function slab(Hh,z,c){const P=(x,y,w)=>iso(x,y,z-w);
+  return `<polygon points="${pt([P(-Hh,Hh,0),P(Hh,Hh,0),P(Hh,Hh,TK),P(-Hh,Hh,TK)])}" fill="${sh(c,.7)}"/><polygon points="${pt([P(Hh,Hh,0),P(Hh,-Hh,0),P(Hh,-Hh,TK),P(Hh,Hh,TK)])}" fill="${sh(c,.5)}"/><polygon points="${pt([P(-Hh,-Hh,0),P(Hh,-Hh,0),P(Hh,Hh,0),P(-Hh,Hh,0)])}" fill="${c}" stroke="#fff" stroke-opacity=".35"/>`}
+const sq=(a,r)=>{const c=Math.cos(a),s=Math.sin(a),m=Math.max(Math.abs(c),Math.abs(s));return[r*c/m,r*s/m]};
+let cp=null,flt=null;
+function fillP(id){cp=id;const p=S.people.find(x=>x.id===id)||{};
+  $("pn").value=p.name||"";$("pr").value=p.ring==null?0:p.ring;$("ps").value=p.status||"active";$("pf").value=p.since||"";$("pe").value=p.end||"";$("pd").value=p.notes||"";
+  $("pcs").innerHTML=CATS.map(c=>`<label class="cb"><input type="checkbox" value="${c[0]}" ${(p.cats||[]).includes(c[0])?"checked":""}><span style="color:${c[2]}">●</span> ${c[1]}</label>`).join("");
+  $("pl").innerHTML=S.people.filter(x=>x.id!==id).map(x=>`<label class="cb"><input type="checkbox" value="${x.id}" ${(p.links||[]).includes(x.id)?"checked":""}>${esc(x.name)}</label>`).join("")||"<small>هنوز کس دیگه‌ای نیست</small>";
+  $("ptitle").textContent=id?"ویرایش: "+p.name:"افزودن شخص";$("pel").hidden=$("ps").value==="active"}
+$("ps").onchange=()=>{$("pel").hidden=$("ps").value==="active"};
+$("psv").onclick=()=>{const name=$("pn").value.trim();if(!name)return;
+  let p=S.people.find(x=>x.id===cp);if(!p){p={id:uid()};S.people.push(p)}
+  const cats=[...$("pcs").querySelectorAll("input:checked")].map(i=>i.value),links=[...$("pl").querySelectorAll("input:checked")].map(i=>i.value);
+  Object.assign(p,{name,cats:cats.length?cats:["other"],ring:+$("pr").value,status:$("ps").value,since:$("pf").value,end:$("pe").value,notes:$("pd").value,links});
+  S.people.forEach(o=>{if(o.id===p.id)return;o.links=(o.links||[]).filter(i=>i!==p.id);if(links.includes(o.id))o.links.push(p.id)});
+  save();fillP(p.id);drawP();drawProf()};
+$("pnw").onclick=()=>fillP(null);
+$("pdl").onclick=()=>{if(!cp)return;S.people=S.people.filter(x=>x.id!==cp);S.people.forEach(o=>o.links=(o.links||[]).filter(i=>i!==cp));save();fillP(null);drawP();drawProf()};
+$("flt").onclick=e=>{const b=e.target.closest("[data-k]");if(b){flt=b.dataset.k||null;drawP()}};
+const VP=[["iso","🧊 ایزومتریک ۳بعدی"],["target","🎯 دایره‌ای هم‌مرکز"],["org","🏢 سازمانی"],["mind","🧠 ذهنی (Mind Map)"],["net","🔗 شبکه‌ای"],["mat","🧮 ماتریسی"]],RL=["هسته","نزدیک","متوسط","دور"],CX=350,CY=325;
+const seg=(l,c)=>l.map(v=>`<button class="chip ${c===v[0]?"on":""}" data-v="${v[0]}">${v[1]}</button>`).join("");
+$("vsel").onclick=e=>{const b=e.target.closest("[data-v]");if(b){S.vp=b.dataset.v;save();drawP()}};
+function meAv(x,y,r){const p=S.profile;return p.img?`<defs><clipPath id="cpm"><circle cx="${x}" cy="${y}" r="${r}"/></clipPath></defs><image href="${p.img}" x="${x-r}" y="${y-r}" width="${2*r}" height="${2*r}" clip-path="url(#cpm)" preserveAspectRatio="xMidYMid slice"/><circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#fff" stroke-width="3"/>`:`<circle cx="${x}" cy="${y}" r="${r}" fill="${p.col}" stroke="#fff" stroke-width="3"/><text x="${x}" y="${y+r*.35}" text-anchor="middle" font-size="${r*.95}" style="fill:#fff">${esc(p.av)}</text>`}
+function side(){const P=S.people;
+  $("flt").innerHTML=`<button class="chip ${flt?"":"on"}" data-k="">همه ${P.length}</button>`+CATS.map(c=>`<button class="chip ${flt===c[0]?"on":""}" data-k="${c[0]}" style="--c:${c[2]}">${c[1]} ${P.filter(p=>p.cats.includes(c[0])).length}</button>`).join("");
+  const E=P.filter(p=>p.status!=="active");
+  $("ended").innerHTML=E.length?"<h2>رابطه‌هایی که کم‌رنگ یا تموم شدن</h2>"+E.map(p=>`<div class="ei"><b>${esc(p.name)}</b> · ${p.cats.map(k=>cc(k)[1]).join("، ")} · ${p.status==="ended"?"تموم شده":"کم‌رنگ شده"}${p.since?" · آشنایی: "+esc(p.since):""}<br><small>${esc(p.end)||"بدون توضیح"}</small></div>`).join(""):""}
+function fin(h){$("pc_chart").innerHTML=(S.people.length?"":'<p class="empty">هنوز کسی اضافه نشده. از فرم کنار شروع کن یا نمونه رو بارگذاری کن.</p>')+h;
+  $("pc_chart").querySelectorAll("[data-id]").forEach(g=>g.onclick=()=>fillP(g.dataset.id));const m=$("me");if(m)m.onclick=()=>show("prof");side()}
+function pnode(x,y,r,p){const cs=p.cats,end=p.status==="ended",dim=flt&&!cs.includes(flt),op=dim?.2:end?.5:p.status==="faded"?.6:1;let b="";
+  if(cs.length<2)b=`<circle cx="${x}" cy="${y}" r="${r}" fill="${cc(cs[0])[2]}"/>`;
+  else b=cs.map((k,i)=>{const a1=i*2*Math.PI/cs.length-Math.PI/2,a2=(i+1)*2*Math.PI/cs.length-Math.PI/2;return`<path d="M${x},${y} L${x+r*Math.cos(a1)},${y+r*Math.sin(a1)} A${r},${r} 0 0 1 ${x+r*Math.cos(a2)},${y+r*Math.sin(a2)}Z" fill="${cc(k)[2]}"/>`}).join("");
+  return `<g class="n" data-id="${p.id}" opacity="${op}">${b}<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#fff" stroke-width="2" ${end?'stroke-dasharray="3 2"':""}/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="${r*.8}" font-weight="700" style="fill:#fff">${end?"✕":esc([...p.name][0])}</text><text class="lb" x="${x}" y="${y+r+12}" text-anchor="middle" font-size="10.5">${esc(p.name)}</text></g>`}
+function lnk(pos,k){let s="";const seen={};S.people.forEach(p=>(p.links||[]).forEach(q=>{const kk=[p.id,q].sort().join();if(seen[kk]||!pos[q]||!pos[p.id])return;seen[kk]=1;const A=pos[p.id],B=pos[q];
+  s+=`<path d="M${A} Q${CX+((A[0]+B[0])/2-CX)*k},${CY+((A[1]+B[1])/2-CY)*k} ${B}" fill="none" stroke="var(--acc)" stroke-width="1.7" stroke-opacity=".65" stroke-dasharray="5 3"/>`}));return s}
+function ringPos(P,M){const pos={},n=CATS.length;CATS.forEach((c,ci)=>{for(let r=0;r<4;r++){const g=P.filter(p=>p.cats[0]===c[0]&&p.ring==r);g.forEach((p,i)=>{const a=ci*2*Math.PI/n-Math.PI/2+(i+.5)/g.length*2*Math.PI/n;pos[p.id]=[CX+M[r]*Math.cos(a),CY+M[r]*Math.sin(a)]})}});return pos}
+const meG=(x,y,r)=>`<g class="n" id="me">${meAv(x,y,r)}<text class="lb" x="${x}" y="${y+r+16}" text-anchor="middle" font-size="12" font-weight="700">${esc(S.profile.name||"من")}</text></g>`;
+function vTarget(){const P=S.people,n=CATS.length,R=[84,148,208,265],pos=ringPos(P,[56,116,178,237]);let s='<svg viewBox="0 0 700 650">';
+  [3,2,1,0].forEach(i=>s+=`<circle cx="${CX}" cy="${CY}" r="${R[i]}" fill="${PC[i]}" fill-opacity=".14" stroke="${PC[i]}" stroke-opacity=".8"/>`);
+  CATS.forEach((c,ci)=>{const a=ci*2*Math.PI/n-Math.PI/2,m=a+Math.PI/n,px=CX+292*Math.cos(m),py=CY+292*Math.sin(m);
+    s+=`<line x1="${CX}" y1="${CY}" x2="${CX+R[3]*Math.cos(a)}" y2="${CY+R[3]*Math.sin(a)}" stroke="var(--line)"/><rect x="${px-36}" y="${py-11}" width="72" height="22" rx="11" fill="${c[2]}"/><text x="${px}" y="${py+4}" text-anchor="middle" font-size="11" font-weight="700" style="fill:#fff">${c[1]}</text>`});
+  R.forEach((r,i)=>s+=`<text x="${CX+5}" y="${CY-r+12}" font-size="9" style="fill:var(--mute)">${RL[i]}</text>`);
+  s+=lnk(pos,.35);P.forEach(p=>s+=pnode(pos[p.id][0],pos[p.id][1],13,p));return s+meG(CX,CY,28)+"</svg>"}
+function vOrg(){const P=S.people,cs=CATS.filter(c=>P.some(p=>p.cats.includes(c[0]))),cw=124,gp=12,W=Math.max(640,cs.length*(cw+gp)+gp),mx=W/2;
+  const col=cs.map(c=>P.filter(p=>p.cats.includes(c[0])).sort((a,b)=>a.ring-b.ring)),H=190+Math.max(1,...col.map(a=>a.length))*46,xs=cs.map((_,i)=>gp+i*(cw+gp)+cw/2);
+  let s=`<svg viewBox="0 0 ${W} ${H}">`;if(cs.length)s+=`<path d="M${mx},68 V100 M${xs[0]},100 H${xs[xs.length-1]}" stroke="var(--line)" stroke-width="2" fill="none"/>`;
+  cs.forEach((c,i)=>{const x=xs[i],g=col[i];
+    s+=`<path d="M${x},100 V118 M${x},148 V${160+(g.length-1)*46+18}" stroke="${c[2]}" stroke-width="2" fill="none" stroke-opacity=".7"/><rect x="${x-cw/2}" y="118" width="${cw}" height="30" rx="9" fill="${c[2]}"/><text x="${x}" y="138" text-anchor="middle" font-size="12" font-weight="700" style="fill:#fff">${c[1]} · ${g.length}</text>`;
+    g.forEach((p,j)=>{const y=160+j*46,end=p.status==="ended",dim=flt&&!p.cats.includes(flt);
+      s+=`<g class="n" data-id="${p.id}" opacity="${dim?.25:end?.55:p.status==="faded"?.6:1}"><rect x="${x-cw/2+6}" y="${y}" width="${cw-12}" height="36" rx="9" fill="var(--card)" stroke="${c[2]}" stroke-width="2" ${end?'stroke-dasharray="4 3"':""}/><text x="${x-cw/2+14}" y="${y+16}" font-size="11.5" font-weight="700">${esc([...p.name].slice(0,14).join(""))}</text><text x="${x-cw/2+14}" y="${y+29}" font-size="9" style="fill:var(--mute)">${RL[p.ring]}${end?" · تمام‌شده":""}</text>${p.cats.filter(k=>k!==c[0]).map((k,m)=>`<circle cx="${x+cw/2-16-m*10}" cy="${y+18}" r="4" fill="${cc(k)[2]}"/>`).join("")}</g>`})});
+  return s+`<g class="n" id="me">${meAv(mx,36,28)}<text class="lb" x="${mx+36}" y="41" font-size="12" font-weight="700">${esc(S.profile.name||"من")}</text></g></svg>`}
+function vMind(){const P=S.people,n=CATS.length,pos={},cp=CATS.map((c,ci)=>{const m=(ci+.5)*2*Math.PI/n-Math.PI/2;return[CX+105*Math.cos(m),CY+105*Math.sin(m)]});
+  CATS.forEach((c,ci)=>{const g=P.filter(p=>p.cats[0]===c[0]).sort((a,b)=>a.ring-b.ring);g.forEach((p,i)=>{const a=ci*2*Math.PI/n-Math.PI/2+(i+.5)/g.length*2*Math.PI/n,r=165+p.ring*42;pos[p.id]=[CX+r*Math.cos(a),CY+r*Math.sin(a)]})});
+  let s='<svg viewBox="0 0 700 650">';
+  CATS.forEach((c,ci)=>{const [qx,qy]=cp[ci],em=!P.some(p=>p.cats.includes(c[0]));
+    s+=`<path d="M${CX},${CY} Q${(CX+qx)/2+(qy-CY)*.15},${(CY+qy)/2-(qx-CX)*.15} ${qx},${qy}" fill="none" stroke="${c[2]}" stroke-width="5" stroke-linecap="round" opacity="${em?.25:.85}"/>`;
+    P.filter(p=>p.cats.includes(c[0])).forEach(p=>{const [x,y]=pos[p.id],pr=p.cats[0]===c[0];s+=`<path d="M${qx},${qy} Q${(qx+x)/2},${(qy+y)/2} ${x},${y}" fill="none" stroke="${c[2]}" stroke-width="${pr?2.2:1.4}" ${pr?"":'stroke-dasharray="4 3"'} opacity=".65"/>`})});
+  CATS.forEach((c,ci)=>{const [qx,qy]=cp[ci];s+=`<rect x="${qx-35}" y="${qy-12}" width="70" height="24" rx="12" fill="${c[2]}" opacity="${P.some(p=>p.cats.includes(c[0]))?1:.35}"/><text x="${qx}" y="${qy+4}" text-anchor="middle" font-size="11" font-weight="700" style="fill:#fff">${c[1]}</text>`});
+  P.forEach(p=>s+=pnode(pos[p.id][0],pos[p.id][1],12,p));return s+meG(CX,CY,30)+"</svg>"}
+function vNet(){const P=S.people,T=r=>85+r*62,q=P.map((p,i)=>{const a=(CATS.findIndex(c=>c[0]===p.cats[0])+.5)*Math.PI/3-Math.PI/2+(i%5-2)*.12;return{p,x:CX+T(p.ring)*Math.cos(a),y:CY+T(p.ring)*Math.sin(a),vx:0,vy:0}}),idx={};
+  q.forEach((o,i)=>idx[o.p.id]=i);
+  for(let it=0;it<300;it++){q.forEach((a,i)=>{
+    q.forEach((b,j)=>{if(i===j)return;const dx=a.x-b.x,dy=a.y-b.y,d2=Math.max(dx*dx+dy*dy,90),d=Math.sqrt(d2),f=2600/d2;a.vx+=dx/d*f;a.vy+=dy/d*f});
+    (a.p.links||[]).forEach(id=>{const b=q[idx[id]];if(!b)return;const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,f=.02*(d-90);a.vx+=dx/d*f;a.vy+=dy/d*f});
+    const dx=CX-a.x,dy=CY-a.y,d=Math.hypot(dx,dy)||1,f=.06*(d-T(a.p.ring));a.vx+=dx/d*f;a.vy+=dy/d*f});
+    q.forEach(a=>{a.vx*=.8;a.vy*=.8;a.x=Math.max(40,Math.min(660,a.x+a.vx));a.y=Math.max(40,Math.min(600,a.y+a.vy))})}
+  let s='<svg viewBox="0 0 700 650">';
+  [0,1,2,3].forEach(i=>s+=`<circle cx="${CX}" cy="${CY}" r="${T(i)}" fill="none" stroke="var(--line)" stroke-dasharray="3 5"/><text x="${CX+4}" y="${CY-T(i)+11}" font-size="9" style="fill:var(--mute)">${RL[i]}</text>`);
+  q.forEach(o=>s+=`<line x1="${CX}" y1="${CY}" x2="${o.x}" y2="${o.y}" stroke="${cc(o.p.cats[0])[2]}" stroke-opacity=".28"/>`);
+  q.forEach(o=>(o.p.links||[]).forEach(id=>{const b=q[idx[id]];if(b&&o.p.id<id)s+=`<line x1="${o.x}" y1="${o.y}" x2="${b.x}" y2="${b.y}" stroke="var(--acc)" stroke-width="2" stroke-opacity=".75"/>`}));
+  q.forEach(o=>s+=pnode(o.x,o.y,14,o.p));return s+meG(CX,CY,30)+"</svg>"}
+function vMat(){const P=S.people;
+  let h='<div style="overflow-x:auto"><table style="border-collapse:separate;border-spacing:4px;width:100%;min-width:560px"><tr><th></th>'+CATS.map(c=>`<th style="color:#fff;background:${c[2]};border-radius:10px;padding:6px;font-size:.85rem">${c[1]}</th>`).join("")+"</tr>";
+  for(let r=0;r<4;r++){h+=`<tr><th style="background:${PC[r]};color:#fff;border-radius:10px;padding:6px;font-size:.8rem">${RL[r]}</th>`;
+    CATS.forEach(c=>{const g=P.filter(p=>p.ring==r&&p.cats.includes(c[0]));h+=`<td style="vertical-align:top;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:4px;min-width:84px">`+g.map(p=>`<button class="chip" data-id="${p.id}" style="border-color:${c[2]};margin:2px;font-size:.78rem;opacity:${flt&&!p.cats.includes(flt)?.25:p.status==="ended"?.5:1};${p.status==="ended"?"text-decoration:line-through":""}">${esc(p.name)}</button>`).join("")+"</td>"});h+="</tr>"}
+  return h+"</table></div><small>هر شخص در همه‌ی دسته‌هایی که عضوشه دیده می‌شه · خط‌خورده = تمام‌شده</small>"}
+function drawP(){const v=S.vp||"iso";$("vsel").innerHTML=seg(VP,v);if(v==="iso")return drawIso();fin({target:vTarget,org:vOrg,mind:vMind,net:vNet,mat:vMat}[v]())}
+function drawIso(){const P=S.people,pr=S.profile,pos={},n=CATS.length;
+  CATS.forEach((c,ci)=>{for(let r=0;r<4;r++){const g=P.filter(p=>p.cats[0]===c[0]&&p.ring==r);
+    g.forEach((p,i)=>{pos[p.id]=sq((ci+.5)*2*Math.PI/n-Math.PI/2+((i+.5)/g.length-.5)*.9,MIDR[r])})}});
+  $("flt").innerHTML=`<button class="chip ${flt?"":"on"}" data-k="">همه ${P.length}</button>`+CATS.map(c=>`<button class="chip ${flt===c[0]?"on":""}" data-k="${c[0]}" style="--c:${c[2]}">${c[1]} ${P.filter(p=>p.cats.includes(c[0])).length}</button>`).join("");
+  let s='<svg viewBox="0 0 640 520">';
+  for(let i=3;i>=0;i--)s+=slab(HH[i],ZZ[i],PC[i]);
+  CATS.forEach((c,ci)=>{const [x,y]=sq((ci+.5)*2*Math.PI/n-Math.PI/2,5.3),[sx,sy]=iso(x,y,0);
+    s+=`<rect x="${sx-36}" y="${sy-11}" width="72" height="22" rx="11" fill="${c[2]}" opacity="${flt&&flt!==c[0]?.35:1}"/><text x="${sx}" y="${sy+4}" text-anchor="middle" font-size="11" font-weight="700" style="fill:#fff">${c[1]}</text>`});
+  const anc={};P.forEach(p=>{const q=pos[p.id];anc[p.id]=iso(q[0],q[1],ZZ[p.ring]+28)});
+  const seen={};P.forEach(p=>(p.links||[]).forEach(q=>{const k=[p.id,q].sort().join();if(seen[k]||!anc[q])return;seen[k]=1;
+    const A=anc[p.id],B=anc[q],d=Math.hypot(A[0]-B[0],A[1]-B[1]);
+    s+=`<path d="M${A} Q${(A[0]+B[0])/2},${(A[1]+B[1])/2-30-d*.18} ${B}" fill="none" stroke="var(--acc)" stroke-width="1.8" stroke-opacity=".7" stroke-dasharray="5 3"/>`}));
+  const items=[{k:0,h:`<g class="n" id="me">${box(0,0,ZZ[0],.55,46,pr.col,"#0e6377")}${meAv(320,iso(0,0,ZZ[0]+46)[1]-24,21)}<text class="lb" x="320" y="${iso(0,0,ZZ[0])[1]+22}" text-anchor="middle" font-size="12" font-weight="700">${esc(pr.name||"من")}</text></g>`}];
+  P.forEach(p=>{const [x,y]=pos[p.id],z=ZZ[p.ring],c1=cc(p.cats[0])[2],c2=p.cats[1]?cc(p.cats[1])[2]:c1,end=p.status==="ended",[sx,sy]=iso(x,y,z),dim=flt&&!p.cats.includes(flt);
+    let h=`<g class="n" data-id="${p.id}" opacity="${dim?.2:p.status==="faded"?.55:1}">`+box(x,y,z,.3,24,c1,c2,end?`fill-opacity=".22" stroke="${c1}" stroke-dasharray="3 2"`:"");
+    if(end)h+=`<text x="${sx}" y="${sy-9}" text-anchor="middle" font-size="12" style="fill:${c1}">✕</text>`;
+    p.cats.slice(2).forEach((k,i)=>{h+=`<circle cx="${sx+(i-.5)*9}" cy="${sy-34}" r="3.5" fill="${cc(k)[2]}"/>`});
+    items.push({k:x+y,h:h+`<text class="lb" x="${sx}" y="${sy+17}" text-anchor="middle" font-size="10.5">${esc(p.name)}</text></g>`})});
+  items.sort((a,b)=>a.k-b.k).forEach(i=>s+=i.h);
+  $("pc_chart").innerHTML=(P.length?"":'<p class="empty">هنوز کسی اضافه نشده. شخص «من» وسط قرار گرفته؛ از فرم کنار شروع کن.</p>')+s+"</svg>";
+  $("pc_chart").querySelectorAll("[data-id]").forEach(g=>g.onclick=()=>fillP(g.dataset.id));
+  $("me").onclick=()=>show("prof");
+  const E=P.filter(p=>p.status!=="active");
+  $("ended").innerHTML=E.length?"<h2>رابطه‌هایی که کم‌رنگ یا تموم شدن</h2>"+E.map(p=>`<div class="ei"><b>${esc(p.name)}</b> · ${p.cats.map(k=>cc(k)[1]).join("، ")} · ${p.status==="ended"?"تموم شده":"کم‌رنگ شده"}${p.since?" · آشنایی: "+esc(p.since):""}<br><small>${esc(p.end)||"بدون توضیح"}</small></div>`).join(""):""}
+arm($("sm_p"),()=>{S.people=[
+ {id:"a",name:"مامان",cats:["family","friend"],ring:0,status:"active",since:"از بدو تولد",notes:"بزرگ‌ترین حامی من.",links:["b","c"]},
+ {id:"b",name:"خواهر",cats:["family","friend","study"],ring:0,status:"active",since:"",notes:"",links:["a"]},
+ {id:"c",name:"سارا",cats:["friend"],ring:1,status:"active",since:"دبیرستان",notes:"",links:["a","f"]},
+ {id:"d",name:"علی",cats:["love"],ring:2,status:"ended",since:"۱۳۹۸",end:"بعد از اختلاف سر مهاجرت، تابستان ۱۴۰۱ تموم شد.",notes:"",links:["c"]},
+ {id:"e",name:"همکار سابق",cats:["work"],ring:3,status:"faded",since:"",end:"بعد از تغییر شرکت کم‌رنگ شد.",notes:"",links:[]},
+ {id:"f",name:"دکتر رضایی",cats:["study","work"],ring:2,status:"active",since:"دانشگاه",notes:"استاد راهنما و مشاور کاری.",links:["c"]},
+ {id:"g",name:"نیما",cats:["friend","work"],ring:1,status:"active",since:"۱۴۰۰",notes:"",links:["f"]}];
+ save();fillP(null);drawP();drawProf()},()=>S.people.length>0);
+arm($("cl_p"),()=>{S.people=[];save();fillP(null);drawP();drawProf()},()=>true);
+
+/* ===== work ===== */
+const KI={"شغل":"💼","پروژه":"🚀","دوره و آموزش":"🎓","فعالیت جانبی":"✨"},YEAR=new Date().getFullYear();
+let cw=null;
+function fillW(id){cw=id;const w=S.works.find(x=>x.id===id)||{};
+  $("wn").value=w.title||"";$("wp").value=w.path==="بدون مسیر"?"":w.path||"";$("wk").value=w.kind||"شغل";$("ws").value=w.start||"";$("we").value=w.end||"";$("wd").value=w.notes||"";$("wtitle").textContent=id?"ویرایش: "+w.title:"افزودن فعالیت"}
+$("wsv").onclick=()=>{const title=$("wn").value.trim(),start=+$("ws").value;if(!title||!start)return;
+  let w=S.works.find(x=>x.id===cw);if(!w){w={id:uid()};S.works.push(w)}
+  Object.assign(w,{title,path:$("wp").value.trim()||"بدون مسیر",kind:$("wk").value,start,end:+$("we").value||null,notes:$("wd").value});save();fillW(w.id);drawW();drawProf()};
+$("wnw").onclick=()=>fillW(null);
+$("wdl").onclick=()=>{if(!cw)return;S.works=S.works.filter(x=>x.id!==cw);save();fillW(null);drawW();drawProf()};
+const VW=[["gantt","📊 خط زمانی (Gantt)"],["tree","🏢 سازمانی (درختی)"],["bars","📈 فعالیت هر سال"],["pie","🍩 سهم هر مسیر"]],WPAL=["#8b5cf6","#2aa0b8","#f59e0b","#ec4899","#22c55e","#38bdf8"];
+$("wsel").onclick=e=>{const b=e.target.closest("[data-v]");if(b){S.vw=b.dataset.v;save();drawW()}};
+function wTree(W,paths,col){const cw=150,gp=12,Wd=Math.max(640,paths.length*(cw+gp)+gp),mx=Wd/2,xs=paths.map((_,i)=>gp+i*(cw+gp)+cw/2),cols=paths.map(p=>W.filter(w=>w.path===p).sort((a,b)=>a.start-b.start)),H=190+Math.max(...cols.map(a=>a.length))*46;
+  let s=`<svg viewBox="0 0 ${Wd} ${H}"><path d="M${mx},68 V100 M${xs[0]},100 H${xs[xs.length-1]}" stroke="var(--line)" stroke-width="2" fill="none"/>`;
+  paths.forEach((p,i)=>{const x=xs[i],g=cols[i],c=col(p);
+    s+=`<path d="M${x},100 V118 M${x},148 V${160+(g.length-1)*46+18}" stroke="${c}" stroke-width="2" fill="none" stroke-opacity=".7"/><rect x="${x-cw/2}" y="118" width="${cw}" height="30" rx="9" fill="${c}"/><text x="${x}" y="138" text-anchor="middle" font-size="12" font-weight="700" style="fill:#fff">${esc([...p].slice(0,16).join(""))}</text>`;
+    g.forEach((w,j)=>{const y=160+j*46;s+=`<g class="n" data-id="${w.id}"><rect x="${x-cw/2+6}" y="${y}" width="${cw-12}" height="36" rx="9" fill="var(--card)" stroke="${c}" stroke-width="2" ${w.end?"":'stroke-dasharray="5 3"'}/><text x="${x-cw/2+14}" y="${y+16}" font-size="11.5" font-weight="700">${KI[w.kind]||""} ${esc([...w.title].slice(0,15).join(""))}</text><text x="${x-cw/2+14}" y="${y+29}" font-size="9" style="fill:var(--mute)">${w.start}–${w.end||"اکنون"}</text></g>`})});
+  return s+`${meAv(mx,36,28)}<text class="lb" x="${mx+36}" y="41" font-size="12" font-weight="700">${esc(S.profile.name||"من")}</text></svg><small>خط‌چین دور کارت = هنوز ادامه داره</small>`}
+function wBars(W,paths,col){const y0=Math.min(...W.map(w=>w.start)),ys=[];for(let y=y0;y<=YEAR;y++)ys.push(y);
+  const cnt=ys.map(y=>paths.map(p=>W.filter(w=>w.path===p&&w.start<=y&&(w.end||YEAR)>=y).length)),mx=Math.max(1,...cnt.map(a=>a.reduce((s,v)=>s+v,0))),bw=Math.min(40,640/ys.length*.7),x=i=>50+(i+.5)*(640/ys.length),Y=v=>260-v/mx*220,st=Math.ceil(mx/6);
+  let s='<svg viewBox="0 0 720 300">';
+  for(let t=0;t<=mx;t+=st)s+=`<line x1="40" y1="${Y(t)}" x2="700" y2="${Y(t)}" stroke="var(--line)" stroke-dasharray="2 4"/><text x="30" y="${Y(t)+4}" font-size="10" text-anchor="end" style="fill:var(--mute)">${t}</text>`;
+  ys.forEach((yr,i)=>{let b=0;paths.forEach((p,k)=>{const v=cnt[i][k];if(!v)return;s+=`<rect x="${x(i)-bw/2}" y="${Y(b+v)}" width="${bw}" height="${Y(b)-Y(b+v)-1}" rx="3" fill="${col(p)}"><title>${esc(p)}: ${v}</title></rect>`;b+=v});
+    if(ys.length<=16||i%2===0)s+=`<text x="${x(i)}" y="280" font-size="10" text-anchor="middle" style="fill:var(--mute)">${yr}</text>`});
+  return s+`</svg><div class="chips">${paths.map(p=>`<span class="cb"><span style="color:${col(p)}">●</span> ${esc(p)}</span>`).join("")}</div><small>هر ستون = تعداد فعالیت‌های فعال در همون سال</small>`}
+function wPie(W,paths,col){const yrs=paths.map(p=>W.filter(w=>w.path===p).reduce((s,w)=>s+Math.max(1,(w.end||YEAR)-w.start+1),0)),tot=yrs.reduce((a,b)=>a+b,0),r=80,C=2*Math.PI*r;let cum=0;
+  let s='<svg viewBox="0 0 700 340"><g transform="rotate(-90 190 170)">';
+  paths.forEach((p,i)=>{const L=yrs[i]/tot*C;s+=`<circle cx="190" cy="170" r="${r}" fill="none" stroke="${col(p)}" stroke-width="44" stroke-dasharray="${L} ${C-L}" stroke-dashoffset="${-cum}"/>`;cum+=L});
+  s+=`</g><text x="190" y="170" text-anchor="middle" font-size="30" font-weight="700">${W.length}</text><text x="190" y="192" text-anchor="middle" font-size="12" style="fill:var(--mute)">فعالیت</text>`;
+  paths.forEach((p,i)=>{const y=70+i*34;s+=`<rect x="360" y="${y-12}" width="16" height="16" rx="4" fill="${col(p)}"/><text x="386" y="${y+1}" font-size="13">${esc(p)} · ${yrs[i]} سال (${Math.round(yrs[i]/tot*100)}٪)</text>`});
+  return s+"</svg>"}
+function drawW(){const W=S.works,v=S.vw||"gantt";
+  $("wsel").innerHTML=seg(VW,v);$("wpl").innerHTML=[...new Set(W.map(w=>w.path))].map(p=>`<option value="${esc(p)}">`).join("");
+  if(v==="gantt")return drawGantt();
+  if(!W.length){$("w_chart").innerHTML='<p class="empty">هنوز فعالیتی اضافه نشده. عنوان، مسیر و سال شروع رو وارد کن.</p>';return}
+  const paths=[...new Set(W.map(w=>w.path))],col=p=>WPAL[paths.indexOf(p)%6];
+  $("w_chart").innerHTML={tree:wTree,bars:wBars,pie:wPie}[v](W,paths,col);
+  $("w_chart").querySelectorAll("[data-id]").forEach(g=>g.onclick=()=>fillW(g.dataset.id))}
+function drawGantt(){const W=S.works;
+  $("wpl").innerHTML=[...new Set(W.map(w=>w.path))].map(p=>`<option value="${esc(p)}">`).join("");
+  if(!W.length){$("w_chart").innerHTML='<p class="empty">هنوز فعالیتی اضافه نشده. عنوان، مسیر و سال شروع رو وارد کن.</p>';return}
+  const min=Math.min(...W.map(w=>w.start))-1,max=YEAR+1,L=20,Rr=600,x=y=>L+(y-min)/(max-min)*(Rr-L),step=max-min>20?5:max-min>10?2:1,pal=["#8b5cf6","#2aa0b8","#f59e0b","#ec4899","#22c55e","#38bdf8"];
+  let y=30,body="";
+  [...new Set(W.map(w=>w.path))].forEach((p,pi)=>{const it=W.filter(w=>w.path===p).sort((a,b)=>a.start-b.start),h=30+it.length*30,col=pal[pi%6];
+    body+=`<rect x="0" y="${y-20}" width="720" height="${h}" fill="${pi%2?"transparent":"rgba(128,128,128,.07)"}"/><text x="${L}" y="${y-4}" font-size="13" font-weight="700" style="fill:${col}">${esc(p)}</text>`;
+    it.forEach((w,i)=>{const x1=x(w.start),bw=Math.max(x(w.end||YEAR)-x1,10),by=y+6+i*30,ins=bw>=120;
+      body+=`<g class="n" data-id="${w.id}"><title>${esc(w.kind)}: ${esc(w.title)} (${w.start}–${w.end||"اکنون"})</title><rect x="${x1}" y="${by+4}" width="${bw}" height="22" rx="7" fill="${sh(col,.65)}"/><rect x="${x1}" y="${by}" width="${bw}" height="22" rx="7" fill="${col}" ${w.end?"":'stroke="var(--ink)" stroke-dasharray="4 3"'}/><text x="${ins?x1+8:x1+bw+6}" y="${by+15}" font-size="11" style="${ins?"fill:#fff":""}">${KI[w.kind]||""} ${esc(w.title)}</text></g>`});
+    y+=h});
+  let ax="";for(let t=Math.ceil(min/step)*step;t<=max;t+=step)ax+=`<line x1="${x(t)}" y1="8" x2="${x(t)}" y2="${y}" stroke="var(--line)" stroke-dasharray="2 4"/><text x="${x(t)}" y="${y+14}" font-size="10" text-anchor="middle" style="fill:var(--mute)">${t}</text>`;
+  ax+=`<line x1="${x(YEAR)}" y1="8" x2="${x(YEAR)}" y2="${y}" stroke="var(--acc)"/>`;
+  $("w_chart").innerHTML=`<svg viewBox="0 0 720 ${y+24}">${ax}${body}</svg><small>خط‌چین دور میله = هنوز ادامه داره · خط رنگی = امسال</small>`;
+  $("w_chart").querySelectorAll("[data-id]").forEach(g=>g.onclick=()=>fillW(g.dataset.id))}
+arm($("sm_w"),()=>{S.works=[{id:"w1",title:"کارآموزی",path:"طراحی",kind:"شغل",start:2018,end:2019,notes:""},{id:"w2",title:"طراح ارشد",path:"طراحی",kind:"شغل",start:2020,end:null,notes:""},{id:"w3",title:"آموزش آنلاین",path:"تدریس",kind:"فعالیت جانبی",start:2021,end:2024,notes:""},{id:"w4",title:"استارتاپ شخصی",path:"کسب‌وکار",kind:"پروژه",start:2023,end:null,notes:""}];save();fillW(null);drawW();drawProf()},()=>S.works.length>0);
+arm($("cl_w"),()=>{S.works=[];save();fillW(null);drawW();drawProf()},()=>true);
+
+/* ===== calendar ===== */
+let cal="persian",cur=null,sel=null,ce=null;const F={};
+const J=(d,t=cal)=>{const f=F[t]||(F[t]=new Intl.DateTimeFormat("en-u-ca-"+t+"-nu-latn",{year:"numeric",month:"numeric",day:"numeric"})),o={};f.formatToParts(d).forEach(p=>o[p.type]=p.value);return{y:+o.year,m:+o.month,d:+o.day}};
+const fd=(d,o)=>new Intl.DateTimeFormat("fa-IR-u-ca-"+cal,o).format(d);
+const gOf=i=>(ICONS.find(g=>g[1].includes(i))||ICONS[5])[0];
+function first(d){const x=new Date(d);x.setHours(12);while(J(x).d>1)x.setDate(x.getDate()-1);return x}
+const eic=ipick($("eic"),ICONS,"🎂");
+function fillE(id){ce=id;const e=S.events.find(x=>x.id===id)||{};$("en").value=e.title||"";$("ed").value=e.note||"";eic.set(e.icon||"🎂")}
+function drawC(){if(!cur)cur=first(new Date());
+  const m=J(cur).m,x=new Date(cur);let n=0;while(J(x).m===m){n++;x.setDate(x.getDate()+1)}
+  $("ctitle").textContent=fd(cur,{month:"long",year:"numeric"});
+  let h=["ش","ی","د","س","چ","پ","ج"].map(d=>`<div class="dh">${d}</div>`).join("")+"<div></div>".repeat((cur.getDay()+1)%7);const td=dk(new Date());
+  for(let i=0;i<n;i++){const d=new Date(cur);d.setDate(d.getDate()+i);const k=dk(d),ev=S.events.filter(e=>e.date===k);
+    h+=`<button class="day ${k===td?"td":""} ${k===sel?"sl":""}" data-k="${k}"><span>${J(d).d.toLocaleString("fa-IR")}</span><i>${ev.slice(0,3).map(e=>e.icon).join("")}${ev.length>3?"+":""}</i></button>`}
+  $("cgrid").innerHTML=h;
+  const dv=S.events.filter(e=>e.date===sel);
+  $("cday").textContent=sel?fd(new Date(sel+"T12:00:00"),{dateStyle:"full"}):"یه روز رو انتخاب کن";
+  $("cevs").innerHTML=dv.map(e=>`<div class="ei n" data-e="${e.id}" style="border-right:4px solid ${GC[gOf(e.icon)]};padding-right:8px">${e.icon} <b>${esc(e.title)}</b><br><small>${esc(e.note)}</small></div>`).join("");
+  const up=S.events.filter(e=>e.date>=td).sort((a,b)=>a.date<b.date?-1:1).slice(0,6);
+  $("cup").innerHTML=up.map(e=>`<div class="ei n" data-d="${e.date}">${e.icon} <b>${esc(e.title)}</b> <small>· ${fd(new Date(e.date+"T12:00:00"),{dateStyle:"medium"})}</small></div>`).join("")||'<p class="empty">رویدادی در راه نیست.</p>'}
+$("cgrid").onclick=e=>{const b=e.target.closest("[data-k]");if(b){sel=b.dataset.k;fillE(null);drawC()}};
+$("cevs").onclick=e=>{const b=e.target.closest("[data-e]");if(b)fillE(b.dataset.e)};
+$("cup").onclick=e=>{const b=e.target.closest("[data-d]");if(b){sel=b.dataset.d;cur=first(new Date(sel+"T12:00:00"));fillE(null);drawC()}};
+$("cnext").onclick=()=>{const m=J(cur).m,x=new Date(cur);while(J(x).m===m)x.setDate(x.getDate()+1);cur=x;drawC()};
+$("cprev").onclick=()=>{const x=new Date(cur);x.setDate(x.getDate()-1);cur=first(x);drawC()};
+$("ctype").onclick=()=>{cal=cal==="persian"?"gregory":"persian";cur=first(cur);drawC()};
+$("esv").onclick=()=>{const title=$("en").value.trim();if(!title)return;if(!sel)sel=dk(new Date());
+  let e=S.events.find(x=>x.id===ce);if(!e){e={id:uid()};S.events.push(e)}
+  Object.assign(e,{date:sel,title,icon:eic.get(),note:$("ed").value});save();fillE(null);drawC();drawProf()};
+$("enw").onclick=()=>fillE(null);
+$("edl").onclick=()=>{if(!ce)return;S.events=S.events.filter(x=>x.id!==ce);save();fillE(null);drawC();drawProf()};
+arm($("sm_e"),()=>{S.events=[{id:"e1",date:off(2),title:"تولد سارا",icon:"🎂",note:"کادو یادم نره!"},{id:"e2",date:off(5),title:"شام عاشقانه",icon:"💖",note:""},{id:"e3",date:off(9),title:"دورهمی رفقا",icon:"🍾",note:"خونه‌ی نیما"},{id:"e4",date:off(14),title:"ارائه‌ی پروژه",icon:"🚀",note:""},{id:"e5",date:off(20),title:"سالگرد آشنایی",icon:"💘",note:""},{id:"e6",date:off(-3),title:"قبولی در آزمون",icon:"🏆",note:""}];save();drawC();drawProf()},()=>S.events.length>0);
+arm($("cl_e"),()=>{S.events=[];save();fillE(null);drawC();drawProf()},()=>true);
+
+/* ===== achievements ===== */
+let ca=null;const aic=ipick($("aic"),[["دستاورد",ICONS[4][1]],["کار",ICONS[3][1]],["سایر",["🌍","📚","🎨","🏁","💪","🌱"]]],"🏆");
+function fillA(id){ca=id;const a=S.ach.find(x=>x.id===id)||{};$("ay").value=a.year||"";$("an").value=a.title||"";$("ad").value=a.note||"";aic.set(a.icon||"🏆");$("atitle").textContent=id?"ویرایش: "+a.title:"افزودن دستاورد"}
+function drawA(){const A=S.ach.slice().sort((a,b)=>String(a.year).localeCompare(String(b.year),"fa"));
+  $("alist").innerHTML=A.length?A.map(a=>`<div class="ai" data-id="${a.id}"><div class="ay">${esc(a.year)}</div><div class="ad">${a.icon}</div><div><b>${esc(a.title)}</b><br><small>${esc(a.note)}</small></div></div>`).join(""):'<p class="empty">هنوز دستاوردی ثبت نشده؛ از اولین‌ها شروع کن.</p>'}
+$("alist").onclick=e=>{const b=e.target.closest("[data-id]");if(b)fillA(b.dataset.id)};
+$("asv").onclick=()=>{const title=$("an").value.trim();if(!title)return;let a=S.ach.find(x=>x.id===ca);if(!a){a={id:uid()};S.ach.push(a)}
+  Object.assign(a,{year:$("ay").value,title,note:$("ad").value,icon:aic.get()});save();fillA(a.id);drawA();drawProf()};
+$("anw").onclick=()=>fillA(null);
+$("adl").onclick=()=>{if(!ca)return;S.ach=S.ach.filter(x=>x.id!==ca);save();fillA(null);drawA();drawProf()};
+arm($("sm_a"),()=>{S.ach=[{id:"a1",year:"۱۳۹۷",title:"ورود به دانشگاه",icon:"🎓",note:"قبولی در رشته‌ی دلخواه"},{id:"a2",year:"۱۳۹۹",title:"اولین پروژه‌ی حرفه‌ای",icon:"🚀",note:""},{id:"a3",year:"۱۴۰۱",title:"جایزه‌ی بهترین طراح",icon:"🏆",note:""},{id:"a4",year:"۱۴۰۴",title:"راه‌اندازی کسب‌وکار",icon:"💡",note:"از صفر تا اولین مشتری"}];save();fillA(null);drawA();drawProf()},()=>S.ach.length>0);
+arm($("cl_a"),()=>{S.ach=[];save();fillA(null);drawA();drawProf()},()=>true);
+
+fillP(null);fillW(null);fillE(null);fillA(null);drawProf();drawP();drawW();drawC();drawA();show("rel");
+</script>
+</body>
+</html>
